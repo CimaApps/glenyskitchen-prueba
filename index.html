@@ -165,6 +165,9 @@ html:has(body.open),body.open{overflow:hidden}
 .drawer{height:100vh;height:100dvh}.drawer,.db{overscroll-behavior:contain}
 @media(max-width:860px),(max-height:760px){.drawer{overflow-y:auto;-webkit-overflow-scrolling:touch}.dh{position:sticky;top:0;background:#fff;z-index:2;flex:none}.db{flex:none;overflow:visible}.df{flex:none;padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
 .drawer input,.drawer textarea{font-size:16px}
+.tile{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tile.in{animation:tileIn .45s ease}@keyframes tileIn{from{opacity:.25;transform:scale(.94)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -180,7 +183,7 @@ html:has(body.open),body.open{overflow:hidden}
       <h1>Venezuelan<br>Christmas <em>Menu</em></h1><div class="rule"></div>
       <p>Order ahead for your date<span>Pick up or Delivery · Limited spots</span></p>
       <div class="cbtns"><a class="order" href="#menu">Order Now</a><a href="tel:+16095515729">(609) 551-5729</a></div></div>
-    <div class="tiles"><div class="tile"><img data-img="plato" alt="Christmas plate"><span>Christmas Plate</span></div><div class="tile"><img data-img="pandejamon" alt="Ham bread"><span>Pan de Jamón</span></div><div class="tile"><img data-img="ensalada" alt="Chicken salad"><span>Chicken Salad</span></div></div>
+    <div class="tiles"><div class="tile" data-go="plato" role="button" tabindex="0"><img data-img="plato" alt="Christmas plate"><span>Christmas Plate</span></div><div class="tile" data-go="pandejamon" role="button" tabindex="0"><img data-img="pandejamon" alt="Ham bread"><span>Pan de Jamón</span></div><div class="tile" data-go="ensalada" role="button" tabindex="0"><img data-img="ensalada" alt="Chicken salad"><span>Chicken Salad</span></div></div>
   </div>
 </section>
 <section id="menu"><div class="wrap">
@@ -638,6 +641,13 @@ document.querySelectorAll('[data-logo]').forEach(e=>e.src=LOGO);
 document.querySelectorAll('[data-img]').forEach(e=>e.src=IMG[e.dataset.img]);
 const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('#fDate').min=today;
 render();renderCart();
+function goProduct(id){const it=document.getElementById('p-'+id),el=matchMedia('(max-width:860px)').matches?it.querySelector('.picol+div')||it:it;
+  scrollTo({top:scrollY+el.getBoundingClientRect().top-100,behavior:'smooth'})}
+function tileTap(t){const box=t.parentNode,big=box.firstElementChild;
+  if(t===big){goProduct(t.dataset.go);return}
+  const mark=document.createComment('');box.replaceChild(mark,t);box.replaceChild(t,big);box.replaceChild(big,mark);
+  [t,big].forEach(e=>{e.classList.remove('in');void e.offsetWidth;e.classList.add('in')});t.focus({preventScroll:true})}
+document.querySelectorAll('.tile').forEach(t=>{t.addEventListener('click',()=>tileTap(t));t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tileTap(t)}})});
 </script>
 </body>
 </html>
