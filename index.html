@@ -161,6 +161,10 @@ header .links a:hover,.stars,.rv cite,header .kick{color:var(--mint)}
 .gal .card.kk{width:calc(33.333% - 19px)}.card.kk .cph{aspect-ratio:4/5;background:#F1ECE4}.card.kk .cph.fit img{object-fit:contain}.card.kk p{margin-bottom:12px}@media(max-width:860px){.gal .card.kk{width:calc(50% - 10px)}}@media(max-width:480px){.gal .card.kk{width:100%}}
 .item.nopic{grid-template-columns:minmax(0,640px);justify-content:center}
 .inc{text-align:left;font-size:14px;margin:0 0 14px}.inc b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}.inc ul{margin:0;padding-left:18px}.inc li{margin:3px 0}
+html:has(body.open),body.open{overflow:hidden}
+.drawer{height:100vh;height:100dvh}.drawer,.db{overscroll-behavior:contain}
+@media(max-width:860px),(max-height:760px){.drawer{overflow-y:auto;-webkit-overflow-scrolling:touch}.dh{position:sticky;top:0;background:#fff;z-index:2;flex:none}.db{flex:none;overflow:visible}.df{flex:none;padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+.drawer input,.drawer textarea{font-size:16px}
 </style>
 </head>
 <body>
@@ -593,7 +597,7 @@ function renderCart(){
 function setMode(m){mode=m;$('#tPick').classList.toggle('on',m==='pickup');$('#tDel').classList.toggle('on',m==='delivery');$('#addrBox').style.display=m==='delivery'?'block':'none';renderCart()}
 function pay(){const req=['#fName','#fPhone','#fEmail','#fDate'].concat(mode==='delivery'?['#fAddr']:[]);let ok=true;
   req.forEach(s=>{const e=$(s);const bad=!e.value.trim();e.classList.toggle('req',bad);if(bad)ok=false});
-  if(!ok){toast('Please complete the highlighted fields',true);return}$('#success').style.display='block'}
+  if(!ok){$('#success').style.display='none';document.querySelector('.drawer .req').scrollIntoView({block:'center',behavior:'smooth'});toast('Please complete the highlighted fields',true);return}$('#success').style.display='block';$('#success').scrollIntoView({block:'nearest',behavior:'smooth'})}
 function openCart(){document.body.classList.add('open');renderCart()}
 function closeCart(){document.body.classList.remove('open')}
 let tt;function toast(m,w){const t=$('#toast');t.textContent=m;t.style.background=w?'#C02050':'';t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000)}
